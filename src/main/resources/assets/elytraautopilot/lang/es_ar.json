@@ -100,7 +100,6 @@
   "config.elytraautopilot.advanced.pullUpSpeed.desc": "Velocidad para tirar hacia arriba durante el vuelo",
   "config.elytraautopilot.advanced.pullDownSpeed": "Velocidad para tirar hacia abajo",
   "config.elytraautopilot.advanced.pullDownSpeed.desc": "Velocidad para tirar hacia abajo durante el vuelo",
-  "config.elytraautopilot.advanced.flyLocations": "Lugares de Vuelo",
   "text.elytraautopilot.landing": "¡Aterrizando!",
   "text.elytraautopilot.flyto": "Volando a %d, %d",
   "text.elytraautopilot.flytoFail.flyingRequired": "Empieza a volar para activar fly-to",
@@ -109,10 +108,6 @@
   "text.elytraautopilot.takeoffFail.elytraBroken": "¡Tu elytra está rota!",
   "text.elytraautopilot.takeoffFail.fireworkRequired": "Ten unos fuegos artificiales en tu mano para empezar a volar",
   "text.elytraautopilot.takeoffFail.clearSkyNeeded": "Asegúrate de tener una vista clara del cielo encima tuyo y inténtalo nuevamente",
-  "text.elytraautopilot.flylocation.saved": "Guardado lugar \"%s\" en X: %d, Z: %d",
-  "text.elytraautopilot.flylocation.removed": "Eliminado lugar \"%s\"",
-  "text.elytraautopilot.flylocationFail.nameExists": "¡Este nombre de lugar ya existe!",
-  "text.elytraautopilot.flylocationFail.notFound": "¡Lugar=\"%s\" no existe!",
   "text.elytraautopilot.takeoffAbort.noFirework": "¡No hay fuegos artificiales en tu mano! Abortando despegue",
   "text.elytraautopilot.autoFlightFail.tooLow": "¡Estás muy bajo para activar el auto-vuelo!",
   "text.elytraautopilot.swappedElytra": "Elytra intercambiada",
@@ -133,5 +128,8 @@
   "text.elytraautopilot.hud.landing": "Aterrizando...",
   "text.elytraautopilot.phase.climb": "Ascenso",
   "text.elytraautopilot.phase.cruise": "Crucero",
-  "text.elytraautopilot.hud.flightPhase": "Fase de vuelo: %s"
+  "text.elytraautopilot.hud.flightPhase": "Fase de vuelo: %s",
+  "text.elytraautopilot.waypoint.notFound": "¡El waypoint \"%s\" no existe en esta dimensión!",
+  "text.elytraautopilot.waypoint.otherDimension": "\"%s\" está en %s, no en esta dimensión",
+  "text.elytraautopilot.waypoint.needsOpenWaypoints": "Instalá OpenWaypoints para usar nombres de waypoints (las coordenadas siguen funcionando)"
 }

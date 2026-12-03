@@ -108,7 +108,6 @@
   "config.elytraautopilot.advanced.pullUpSpeed.desc": "Speed for pulling up during flight",
   "config.elytraautopilot.advanced.pullDownSpeed": "Pull Down Speed",
   "config.elytraautopilot.advanced.pullDownSpeed.desc": "Speed for pulling down during flight",
-  "config.elytraautopilot.advanced.flyLocations": "Fly Locations",
   "text.elytraautopilot.landing": "Now landing!",
   "text.elytraautopilot.flyto": "Flying to %d, %d",
   "text.elytraautopilot.flytoFail.flyingRequired": "Start flying to activate fly-to",
@@ -117,10 +116,6 @@
   "text.elytraautopilot.takeoffFail.elytraBroken": "Your elytra is broken!",
   "text.elytraautopilot.takeoffFail.fireworkRequired": "Hold some fireworks in your hand to start flying",
   "text.elytraautopilot.takeoffFail.clearSkyNeeded": "Make sure you have a clear view of the sky above you and try again",
-  "text.elytraautopilot.flylocation.saved": "Saved location \"%s\" at X: %d, Z: %d",
-  "text.elytraautopilot.flylocation.removed": "Successfully removed location \"%s\"",
-  "text.elytraautopilot.flylocationFail.nameExists": "This location name already exists!",
-  "text.elytraautopilot.flylocationFail.notFound": "Location \"%s\" does not exist!",
   "text.elytraautopilot.takeoffAbort.noFirework": "There are no fireworks in your hand! Aborting takeoff",
   "text.elytraautopilot.autoFlightFail.tooLow": "You're too low to activate auto-flight!",
   "text.elytraautopilot.swappedElytra": "Swapped elytra",
@@ -141,5 +136,8 @@
   "text.elytraautopilot.hud.landing": "Landing...",
   "text.elytraautopilot.phase.climb": "Climb",
   "text.elytraautopilot.phase.cruise": "Cruise",
-  "text.elytraautopilot.hud.flightPhase": "Flight Phase: %s"
+  "text.elytraautopilot.hud.flightPhase": "Flight Phase: %s",
+  "text.elytraautopilot.waypoint.notFound": "Waypoint \"%s\" does not exist in this dimension!",
+  "text.elytraautopilot.waypoint.otherDimension": "\"%s\" is in %s, not in this dimension",
+  "text.elytraautopilot.waypoint.needsOpenWaypoints": "Install OpenWaypoints to use waypoint names (coordinates still work)"
 }

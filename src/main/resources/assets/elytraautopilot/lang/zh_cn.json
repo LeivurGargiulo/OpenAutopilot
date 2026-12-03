@@ -106,7 +106,6 @@
   "config.elytraautopilot.advanced.pullUpSpeed.desc": "飞行时的爬升速度",
   "config.elytraautopilot.advanced.pullDownSpeed": "开始俯冲时速度",
   "config.elytraautopilot.advanced.pullDownSpeed.desc": "飞行时的俯冲速度",
-  "config.elytraautopilot.advanced.flyLocations": "飞行地点",
   "text.elytraautopilot.landing": "正在降落!",
   "text.elytraautopilot.flyto": "正在飞往 %d, %d",
   "text.elytraautopilot.flytoFail.flyingRequired": "需要进入飞行姿态",
@@ -115,10 +114,6 @@
   "text.elytraautopilot.takeoffFail.elytraBroken": "鞘翅已损坏!",
   "text.elytraautopilot.takeoffFail.fireworkRequired": "需要手持烟花",
   "text.elytraautopilot.takeoffFail.clearSkyNeeded": "需要头顶天空无障碍物",
-  "text.elytraautopilot.flylocation.saved": "已保存位置 \"%s\" 在 X: %d, Z: %d",
-  "text.elytraautopilot.flylocation.removed": "已成功删除位置 \"%s\"",
-  "text.elytraautopilot.flylocationFail.nameExists": "此位置名称已存在!",
-  "text.elytraautopilot.flylocationFail.notFound": "位置 \"%s\" 不存在!",
   "text.elytraautopilot.takeoffAbort.noFirework": "主手无烟花! 终止起飞",
   "text.elytraautopilot.autoFlightFail.tooLow": "高度过低, 无法启用自动飞行",
   "text.elytraautopilot.swappedElytra": "已更换鞘翅",
@@ -139,5 +134,8 @@
   "text.elytraautopilot.hud.landing": "降落中...",
   "text.elytraautopilot.phase.climb": "爬升",
   "text.elytraautopilot.phase.cruise": "巡航",
-  "text.elytraautopilot.hud.flightPhase": "飞行阶段: %s"
+  "text.elytraautopilot.hud.flightPhase": "飞行阶段: %s",
+  "text.elytraautopilot.waypoint.notFound": "Waypoint \"%s\" does not exist in this dimension!",
+  "text.elytraautopilot.waypoint.otherDimension": "\"%s\" is in %s, not in this dimension",
+  "text.elytraautopilot.waypoint.needsOpenWaypoints": "Install OpenWaypoints to use waypoint names (coordinates still work)"
 }

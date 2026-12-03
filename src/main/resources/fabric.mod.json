@@ -1,14 +1,15 @@
 {
   "schemaVersion": 1,
-  "id": "elytraautopilot",
+  "id": "openautopilot",
   "version": "${version}",
-  "name": "Elytra AutoPilot",
-  "description": "Automatic elytra flight with minimal use of fireworks",
+  "name": "OpenAutopilot",
+  "description": "Automatic elytra flight with minimal use of fireworks. Fly to your OpenWaypoints waypoints with /autopilot.",
   "authors": [
     "Cookie_n00b",
     "RazrCraft",
     "TheMegax",
-    "simonlourson"
+    "simonlourson",
+    "LeivurGargiulo"
   ],
   "contributors": [
     "401U",
@@ -22,10 +23,11 @@
     "xianhongtao"
   ],
   "contact": {
-    "homepage": "https://github.com/MBrinks2239/fabric-elytra-autopilot",
-    "sources": "https://github.com/MBrinks2239/fabric-elytra-autopilot"
+    "homepage": "https://github.com/LeivurGargiulo/OpenAutopilot",
+    "sources": "https://github.com/LeivurGargiulo/OpenAutopilot",
+    "issues": "https://github.com/LeivurGargiulo/OpenAutopilot/issues"
   },
-  "license": "CC0-1.0",
+  "license": "GPL-3.0-only",
   "icon": "assets/elytraautopilot/icon.png",
   "environment": "client",
   "entrypoints": {
@@ -48,11 +50,14 @@
   },
   "suggests": {
     "modmenu": "*",
-    "xaerominimap": "*"
+    "openwaypoints": ">=1.7.0"
   },
   "custom": {
     "modmenu": {
       "update_checker": false
     }
+  },
+  "breaks": {
+    "elytraautopilot": "*"
   }
 }

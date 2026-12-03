@@ -1,9 +1,9 @@
-# Elytra AutoPilot
+# OpenAutopilot
 
 **This mod requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api).**
 ***
 
-This is a fork of TheMegax's implementation of the mod. However, TheMegax quit the project. HumanoidSandvichDispenser and R4z0rX contributed to the 1.20 implementation. Many people were involved, so check the mod author list for a full list of contributors.
+This is a fork of MBrinks2239's fork of TheMegax's implementation of the mod. However, TheMegax quit the project. HumanoidSandvichDispenser and R4z0rX contributed to the 1.20 implementation. Many people were involved, so check the mod author list for a full list of contributors.
 
 Here is the link to TheMegax's mod page: [https://www.curseforge.com/minecraft/mc-mods/elytra-autopilot](https://www.curseforge.com/minecraft/mc-mods/elytra-autopilot).
 
@@ -19,28 +19,37 @@ Enable **Camera Decoupled** in the config to look around freely while Auto Fligh
 
 The free camera overrides the camera rotation directly (`Camera.alignWithEntity` → `Camera.setRotation`), so it stays rock solid instead of having to fight Minecraft's per-tick rotation interpolation. Your player rotation is never touched, which means flight control and the server-side rotation are unaffected by free look.
 
-## /flyto Command
-**Syntax:** `/flyto X Z` or `/flyto <name>`
+## Commands
+Everything lives under `/autopilot`. A waypoint name is any waypoint of your current dimension from [OpenWaypoints](https://github.com/LeivurGargiulo/OpenWaypoints) (tab-completion lists them; use quotes for names with spaces). Coordinates always work, with or without OpenWaypoints.
 
-While flying, use this command to automatically fly to the specified coordinates. When near the destination, the mod will attempt to slow you down by circling around the target to avoid fall damage. You can disable this at any time by turning off Auto Flight or toggling the setting in the config.
+### /autopilot flyto
+**Syntax:** `/autopilot flyto <waypoint>` or `/autopilot flyto X Z`
 
-## /takeoff Command
-**Syntax:** `/takeoff` or `/takeoff X Z` or `/takeoff <name>`
+While flying, automatically fly to the waypoint or coordinates. When near the destination, the mod will attempt to slow you down by circling around the target to avoid fall damage. You can disable this at any time by turning off Auto Flight or toggling the setting in the config.
 
-If you have an Elytra equipped and fireworks in either your main or off-hand, this command will launch you upwards to a configurable height (default: 180 blocks) before activating Auto Flight. If coordinates are provided, it will then use `/flyto` to navigate to the specified location automatically.
+### /autopilot takeoff
+**Syntax:** `/autopilot takeoff` or `/autopilot takeoff <waypoint>` or `/autopilot takeoff X Z`
 
-## /flylocation Command
-**Syntax:** `/flylocation set <name> X Z` or `/flylocation remove <name>`
+If you have an Elytra equipped and fireworks in either your main or off-hand, this command will launch you upwards to a configurable height (default: 180 blocks) before activating Auto Flight. If a destination is given, it then uses `flyto` to navigate there automatically.
 
-Use this command to add or remove quick fly locations.
-
-## /land Command
-**Syntax:** `/land`
+### /autopilot land
+**Syntax:** `/autopilot land`
 
 While flying, use this command to force a landing at any time. Useful for quickly returning to the ground!
 
 ### Risky Landing
 Disabled by default but can be enabled in the config. When active, this setting modifies the landing behavior to a riskier approach, nosediving until the last moment before pulling up. Not recommended for laggy servers or clients!
 
-## Xaero Minimap Support
-If you prefer not to use the built-in `/flylocation` command or are already managing waypoints with Xaero Minimap, good news! You can now use `/flyto` and `/takeoff` directly with your Xaero Minimap waypoints.
+## OpenWaypoints connection
+OpenAutopilot reads your waypoints through the small public API of OpenWaypoints (1.7.0 or newer). It is optional: without it, `/autopilot flyto X Z` still works and a waypoint name just tells you to install OpenWaypoints. Waypoints saved in another dimension are not flown to; the mod tells you which dimension they are in. (If you enabled the Overworld/Nether x8 conversion in OpenWaypoints, converted coordinates are used.)
+
+## Differences from the original
+- All commands moved under `/autopilot`; the old `/flyto`, `/takeoff`, `/land` and `/flylocation` are gone.
+- The built-in fly-locations list and the Xaero Minimap support were removed in favour of OpenWaypoints.
+- New mod id `openautopilot` (it conflicts with the original `elytraautopilot` and is marked as breaking it). Keybinds and the config file name are unchanged, so your settings carry over.
+
+## Building
+`./gradlew build`. `libs/openwaypoints-*.jar` is a compile-only copy of OpenWaypoints used for its API; update it when the API changes.
+
+## License and credits
+GPL-3.0, like the original. This is a fork of [MBrinks2239/fabric-elytra-autopilot](https://github.com/MBrinks2239/fabric-elytra-autopilot), itself based on TheMegax's Elytra AutoPilot; see the author list in `fabric.mod.json`.

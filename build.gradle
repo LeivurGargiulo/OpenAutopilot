@@ -47,10 +47,20 @@ dependencies {
 
     compileOnly "maven.modrinth:modmenu:${project.modmenu_version}"
 
-    compileOnly "maven.modrinth:xaeros-minimap:${project.xaeros_minimap_version}"
+    // OpenWaypoints is optional at runtime; its API is only touched through waypoints/integration/OpenWaypointsBridge.
+    // The jar is kept in libs/ so CI and fresh clones build without a local Maven install.
+    compileOnly files("libs/openwaypoints-${project.openwaypoints_version}.jar")
+
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 }
 
 
+
+test {
+    useJUnitPlatform()
+}
 
 processResources {
     inputs.property "version", project.version

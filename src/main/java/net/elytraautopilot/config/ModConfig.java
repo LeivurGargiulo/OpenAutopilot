@@ -10,8 +10,6 @@ import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,7 +19,6 @@ import com.google.gson.GsonBuilder;
 
 import dev.isxander.yacl3.api.ButtonOption;
 import dev.isxander.yacl3.api.ConfigCategory;
-import dev.isxander.yacl3.api.ListOption;
 import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
@@ -109,7 +106,6 @@ public class ModConfig {
     public static final double pullDownMaxVelocityDefault = 2.33;
     public static final double pullUpSpeedDefault = 2.16;
     public static final double pullDownSpeedDefault = 0.21;
-    public static final List<String> flyLocationsDefault = List.of();
 
     // Gui values
     public boolean showGui = showGuiDefault;
@@ -164,7 +160,6 @@ public class ModConfig {
     public double pullUpSpeed = pullUpSpeedDefault;
     public double pullDownSpeed = pullDownSpeedDefault;
     public int elytraReplaceDurability = elytraReplaceDurabilityDefault;
-    public List<String> flyLocations = new ArrayList<>();
 
     public static Screen createConfigScreen(Screen parent) {
         Option<HudAnchor> guiAnchorXOption = Option.<HudAnchor>createBuilder()
@@ -516,11 +511,6 @@ public class ModConfig {
                                 .binding(pullDownSpeedDefault, () -> ModConfig.INSTANCE.pullDownSpeed,
                                         newVal -> ModConfig.INSTANCE.pullDownSpeed = newVal)
                                 .controller(DoubleFieldControllerBuilder::create).build())
-                        .option(ListOption.<String>createBuilder()
-                                .name(Component.translatable("config.elytraautopilot.advanced.flyLocations"))
-                                .binding(flyLocationsDefault, () -> ModConfig.INSTANCE.flyLocations,
-                                        newVal -> ModConfig.INSTANCE.flyLocations = new ArrayList<>(newVal))
-                                .controller(StringControllerBuilder::create).initial("Location;0;0").build())
                         .build())
                 .save(() -> INSTANCE.saveConfig(CONFIG_FILE.toFile())).build().generateScreen(parent);
     }
@@ -549,10 +539,6 @@ public class ModConfig {
 
         if (config == null) {
             config = new ModConfig();
-        }
-
-        if (config.flyLocations == null) {
-            config.flyLocations = new ArrayList<>();
         }
 
         // Gson leaves enums null for unrecognised values, e.g. a typo in a hand-edited

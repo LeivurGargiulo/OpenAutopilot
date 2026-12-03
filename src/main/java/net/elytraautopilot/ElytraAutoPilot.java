@@ -338,11 +338,6 @@ public class ElytraAutoPilot implements ClientModInitializer {
             Hud.tick();
         double velMod;
 
-        if (ClientCommands.bufferSave) {
-            ModConfig.INSTANCE.saveConfig(ModConfig.CONFIG_FILE.toFile());
-            ClientCommands.bufferSave = false;
-        }
-
         LocalPlayer player = minecraftClient.player;
 
         if (player == null) {
