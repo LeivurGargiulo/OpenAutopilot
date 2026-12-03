@@ -40,6 +40,14 @@ While flying, use this command to force a landing at any time. Useful for quickl
 ### Risky Landing
 Disabled by default but can be enabled in the config. When active, this setting modifies the landing behavior to a riskier approach, nosediving until the last moment before pulling up. Not recommended for laggy servers or clients!
 
+### /autopilot stop
+**Syntax:** `/autopilot stop`
+
+Cancels take-off or auto flight and gives control back to you.
+
+## Fly to from OpenWaypoints
+With OpenWaypoints 1.8.0 or newer, its waypoint list gets a **Fly to...** dropdown (waypoints of your current dimension, nearest first) and a **Stop** button. Picking a waypoint takes off if you are on the ground (equipped elytra, fireworks in hand and a clear sky above are required, as with `/autopilot takeoff`), flies there and lands. Flights started this way always land at the destination, even if Auto Landing is off in the config.
+
 ## OpenWaypoints connection
 OpenAutopilot reads your waypoints through the small public API of OpenWaypoints (1.7.0 or newer). It is optional: without it, `/autopilot flyto X Z` still works and a waypoint name just tells you to install OpenWaypoints. Waypoints saved in another dimension are not flown to; the mod tells you which dimension they are in. (If you enabled the Overworld/Nether x8 conversion in OpenWaypoints, converted coordinates are used.)
 

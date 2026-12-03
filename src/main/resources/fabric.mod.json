@@ -36,6 +36,9 @@
     ],
     "modmenu": [
       "net.elytraautopilot.config.ModMenuIntegration"
+    ],
+    "openwaypoints:flight": [
+      "net.elytraautopilot.waypoints.integration.OpenWaypointsFlight"
     ]
   },
   "mixins": [
@@ -50,7 +53,7 @@
   },
   "suggests": {
     "modmenu": "*",
-    "openwaypoints": ">=1.7.0"
+    "openwaypoints": ">=1.8.0"
   },
   "custom": {
     "modmenu": {

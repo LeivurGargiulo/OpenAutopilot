@@ -1,6 +1,7 @@
 package net.elytraautopilot;
 
 import net.elytraautopilot.commands.ClientCommands;
+import net.elytraautopilot.utils.LandingPolicy;
 import net.elytraautopilot.config.ModConfig;
 import net.elytraautopilot.input.FlightInputController;
 import net.elytraautopilot.strategy.FlightPhase;
@@ -60,6 +61,11 @@ public class ElytraAutoPilot implements ClientModInitializer {
     public static boolean isChained = false;
     public static boolean isflytoActive = false;
     public static boolean forceLand = false;
+    /**
+     * Set by "Fly to" from OpenWaypoints: land at the destination even if Auto
+     * Landing is off in the config.
+     */
+    public static boolean landAtDestination = false;
     public static boolean isLanding = false;
     public static float GLIDE_ANGLE = 0.0f;
     public static boolean doGlide = false;
@@ -183,6 +189,26 @@ public class ElytraAutoPilot implements ClientModInitializer {
         }
     }
 
+    /** True while a take-off or an auto flight is in progress. */
+    public static boolean isBusy() {
+        return autoFlight || onTakeoff || takeoffCooldown > 0;
+    }
+
+    /**
+     * Cancels take-off / auto flight and gives control back to the player (same
+     * state changes as the abort key).
+     */
+    public static void stop() {
+        onTakeoff = false;
+        takeoffCooldown = 0;
+        autoFlight = false;
+        isChained = false;
+        isflytoActive = false;
+        landAtDestination = false;
+        FlightInputController.reset();
+        doGlide = true;
+    }
+
     private static void completeTakeoff(LocalPlayer player) {
         onTakeoff = false;
         FlightInputController.reset();
@@ -266,7 +292,7 @@ public class ElytraAutoPilot implements ClientModInitializer {
             // Flyto behavior
             if (isflytoActive || forceLand) {
                 if (isLanding || forceLand) {
-                    if (!forceLand && !ModConfig.INSTANCE.autoLanding) {
+                    if (!LandingPolicy.shouldLand(forceLand, ModConfig.INSTANCE.autoLanding, landAtDestination)) {
                         isflytoActive = false;
                         isLanding = false;
                         return;
@@ -323,6 +349,8 @@ public class ElytraAutoPilot implements ClientModInitializer {
             velLow = 0f;
             isLanding = false;
             forceLand = false;
+            if (!onTakeoff && takeoffCooldown == 0 && !isChained)
+                landAtDestination = false; // keep it while a "Fly to" take-off is still in progress
             isflytoActive = false;
             pullUp = false;
             pitchMod = 1f;

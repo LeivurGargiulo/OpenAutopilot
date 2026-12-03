@@ -66,7 +66,10 @@ public class ClientCommands {
                                             ElytraAutoPilot.takeoff();
                                             return 1;
                                         }))
-                                .then(literal("land").executes(context -> land(minecraftClient)))));
+                                .then(literal("stop").executes(context -> {
+                                    ElytraAutoPilot.stop();
+                                    return 1;
+                                })).then(literal("land").executes(context -> land(minecraftClient)))));
     }
 
     private interface Destination {
@@ -107,21 +110,39 @@ public class ClientCommands {
     }
 
     private static int startFlyTo(Minecraft minecraftClient, FabricClientCommandSource source, int x, int z) {
+        return flyToNow(minecraftClient, x, z, false) ? 1 : 0;
+    }
+
+    private static int startTakeoff(int x, int z) {
+        takeoffToNow(x, z, false);
+        return 1;
+    }
+
+    /**
+     * Starts the fly-to autopilot toward X/Z. Needs the player to be flying
+     * already, high enough.
+     *
+     * @param landAtDestination
+     *            land on arrival even if Auto Landing is off in the config
+     * @return false (after telling the player why) if it could not start
+     */
+    public static boolean flyToNow(Minecraft minecraftClient, int x, int z, boolean landAtDestination) {
         LocalPlayer player = minecraftClient.player;
         if (player == null)
-            return 0;
+            return false;
 
         if (!player.isFallFlying()) {
             player.sendOverlayMessage(Component.translatable("text.elytraautopilot.flytoFail.flyingRequired")
                     .withStyle(ChatFormatting.RED));
-            return 0;
+            return false;
         }
         if (ElytraAutoPilot.groundheight <= ModConfig.INSTANCE.minHeight) {
             player.sendOverlayMessage(
                     Component.translatable("text.elytraautopilot.autoFlightFail.tooLow").withStyle(ChatFormatting.RED));
-            return 0;
+            return false;
         }
 
+        ElytraAutoPilot.landAtDestination = landAtDestination;
         ElytraAutoPilot.autoFlight = true;
         ElytraAutoPilot.argXpos = x;
         ElytraAutoPilot.argZpos = z;
@@ -129,16 +150,27 @@ public class ClientCommands {
         ElytraAutoPilot.pitchMod = 3f;
         FreeCameraState.init();
 
-        source.sendFeedback(Component.translatable("text.elytraautopilot.flyto", x, z).withStyle(ChatFormatting.GREEN));
-        return 1;
+        player.sendOverlayMessage(
+                Component.translatable("text.elytraautopilot.flyto", x, z).withStyle(ChatFormatting.GREEN));
+        return true;
     }
 
-    private static int startTakeoff(int x, int z) {
+    /**
+     * Takes off (with the usual elytra / firework / sky checks), then chains the
+     * fly-to toward X/Z.
+     */
+    public static void takeoffToNow(int x, int z, boolean landAtDestination) {
+        ElytraAutoPilot.landAtDestination = landAtDestination;
         ElytraAutoPilot.argXpos = x;
         ElytraAutoPilot.argZpos = z;
         ElytraAutoPilot.isChained = true; // Chains fly-to command
         ElytraAutoPilot.takeoff();
-        return 1;
+        if (!ElytraAutoPilot.isBusy()) {
+            // The take-off was refused (no fireworks, no elytra...): do not leave the chain
+            // armed for the next take-off.
+            ElytraAutoPilot.isChained = false;
+            ElytraAutoPilot.landAtDestination = false;
+        }
     }
 
     private static int land(Minecraft minecraftClient) {
