@@ -1,5 +1,9 @@
 # OpenAutopilot
 
+![OpenAutopilot](docs/thumbnail.png)
+
+**Report issues to:** https://github.com/LeivurGargiulo/OpenAutopilot/issues
+
 **This mod requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api).**
 ***
 
