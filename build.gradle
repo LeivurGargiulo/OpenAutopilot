@@ -43,7 +43,9 @@ dependencies {
 
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    implementation "maven.modrinth:yacl:${project.yacl_version}"
+    // LeivurUI: the jar lives in libs/ (gitignored, never committed), same as OpenWaypoints below.
+    compileOnly files("libs/leivurui-${project.leivurui_version}+26.3.jar")
+    runtimeOnly files("libs/leivurui-${project.leivurui_version}+26.3.jar")
 
     compileOnly "maven.modrinth:modmenu:${project.modmenu_version}"
 

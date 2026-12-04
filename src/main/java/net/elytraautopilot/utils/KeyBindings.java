@@ -4,7 +4,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 
 import net.elytraautopilot.ElytraAutoPilot;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
 
@@ -60,9 +59,7 @@ public class KeyBindings {
             CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(modid, "flight"));
         }
 
-        final String key = FabricLoader.getInstance().isModLoaded("cloth-config")
-                ? "key." + modid + ".toggle"
-                : "key." + modid + ".toggle_no_cloth";
+        final String key = "key." + modid + ".toggle";
 
         landBinding = new KeyMapping("key." + modid + ".land", InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT,
                 CATEGORY);

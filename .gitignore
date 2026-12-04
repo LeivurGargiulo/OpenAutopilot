@@ -27,3 +27,6 @@ bin/
 # fabric
 
 run/
+
+# LeivurUI jar (distributed separately, never committed)
+/libs/leivurui-*.jar

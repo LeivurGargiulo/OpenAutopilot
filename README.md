@@ -4,7 +4,7 @@
 
 **Report issues to:** https://github.com/LeivurGargiulo/OpenAutopilot/issues
 
-**This mod requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api).**
+**This mod requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) and [LeivurUI](https://github.com/LeivurGargiulo/LeivurUI).** Mod Menu is optional (settings also open with the toggle key when not flying).
 ***
 
 This is a fork of MBrinks2239's fork of TheMegax's implementation of the mod. However, TheMegax quit the project. HumanoidSandvichDispenser and R4z0rX contributed to the 1.20 implementation. Many people were involved, so check the mod author list for a full list of contributors.

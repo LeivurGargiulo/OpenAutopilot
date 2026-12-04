@@ -3,6 +3,7 @@ package net.elytraautopilot;
 import net.elytraautopilot.commands.ClientCommands;
 import net.elytraautopilot.utils.LandingPolicy;
 import net.elytraautopilot.config.ModConfig;
+import net.elytraautopilot.config.OptionsScreen;
 import net.elytraautopilot.input.FlightInputController;
 import net.elytraautopilot.strategy.FlightPhase;
 import net.elytraautopilot.strategy.FlightStrategy;
@@ -526,8 +527,8 @@ public class ElytraAutoPilot implements ClientModInitializer {
                     }
                 }
             } else {
-                // Otherwise, we open the settings if cloth is loaded
-                Screen configScreen = ModConfig.createConfigScreen(minecraftClient.gui.screen());
+                // Otherwise, we open the settings
+                Screen configScreen = OptionsScreen.create(minecraftClient.gui.screen());
                 minecraftClient.gui.setScreen(configScreen);
             }
         }
