@@ -49,7 +49,7 @@
     "fabric-api": "*",
     "minecraft": ">=26.3",
     "java": ">=25",
-    "leivurui": ">=0.1.7"
+    "leivurui": ">=0.1.8"
   },
   "suggests": {
     "modmenu": "*",
