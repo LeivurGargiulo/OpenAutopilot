@@ -91,6 +91,10 @@ public class ElytraAutoPilot implements ClientModInitializer {
      * Saving.
      */
     public static boolean fastTravelFallback = false;
+    /**
+     * Set by the frame logic each frame Fast Travel is steering; consumed per tick.
+     */
+    private static boolean fastTravelRocketsWanted = false;
     private static final double FAST_TRAVEL_NO_ROCKET_DISTANCE = 150;
 
     @Override
@@ -457,10 +461,8 @@ public class ElytraAutoPilot implements ClientModInitializer {
                 double pitch = FastTravelController.pitchFor(altitude, ModConfig.INSTANCE.fastTravelAltitude,
                         ModConfig.INSTANCE.fastTravelMaxPitch);
                 player.setXRot((float) pitch);
-                boolean nearDestination = isflytoActive && distance < FAST_TRAVEL_NO_ROCKET_DISTANCE;
-                if (!nearDestination && fastTravel.tickRocket(ModConfig.INSTANCE.fastTravelRocketInterval)) {
-                    FlightInputController.requestRocket();
-                }
+                // Rockets are counted in onClientTick (20 TPS), not here (per frame)
+                fastTravelRocketsWanted = !(isflytoActive && distance < FAST_TRAVEL_NO_ROCKET_DISTANCE);
             } else if (ModConfig.INSTANCE.strategyMode && climbStrategy != null && cruiseStrategy != null && !onTakeoff
                     && !isLanding && !forceLand) {
                 // Strategy mode: altitude-based phase switching + precomputed pitch waveform
@@ -601,6 +603,12 @@ public class ElytraAutoPilot implements ClientModInitializer {
     }
 
     private static void tickFlightInput(LocalPlayer player) {
+        if (fastTravelRocketsWanted) {
+            fastTravelRocketsWanted = false;
+            if (autoFlight && fastTravel.tickRocket(ModConfig.INSTANCE.fastTravelRocketInterval)) {
+                FlightInputController.requestRocket();
+            }
+        }
         if (takeoffCooldown > 0) {
             FlightInputController.requestTakeoffJump();
         }
