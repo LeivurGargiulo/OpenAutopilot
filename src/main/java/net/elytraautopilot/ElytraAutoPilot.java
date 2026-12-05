@@ -407,6 +407,14 @@ public class ElytraAutoPilot implements ClientModInitializer {
             }
         }
 
+        KeyBindings.pollCancelInScreen(minecraftClient);
+        if (KeyBindings.consumeCancelPress() && isBusy()) {
+            stop();
+            player.sendOverlayMessage(
+                    Component.translatable("text.elytraautopilot.cancelled").withStyle(ChatFormatting.YELLOW));
+            return;
+        }
+
         double altitude;
         if (autoFlight) {
             var durability = getElytraDurability(player);

@@ -194,7 +194,7 @@ public final class FlightInputController {
         if (takeoffBoostRequested && !player.isFallFlying()) {
             return;
         }
-        if (client.gui.screen() != null || player.isHandsBusy()) {
+        if (blocksUse(client.gui.screen()) || player.isHandsBusy()) {
             return;
         }
         if (client.gameMode != null && client.gameMode.isDestroying()) {
@@ -204,6 +204,19 @@ public final class FlightInputController {
         fireRocket(client, player, hand.get());
         useCooldownTicks = USE_COOLDOWN_TICKS;
         FireworkHelper.restoreOriginalItem(player);
+    }
+
+    /**
+     * Only text-entry screens block rockets. Inventory-style screens must not, so
+     * flight keeps going with movement-in-GUI mods (InvMove).
+     */
+    private static boolean blocksUse(net.minecraft.client.gui.screens.Screen screen) {
+        return screen != null && (screen instanceof net.minecraft.client.gui.screens.ChatScreen
+                || screen instanceof net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen
+                || screen instanceof net.minecraft.client.gui.screens.inventory.BookEditScreen
+                || screen instanceof net.minecraft.client.gui.screens.inventory.AnvilScreen
+                || screen.getFocused() instanceof net.minecraft.client.gui.components.EditBox
+                || !(screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>));
     }
 
     private static boolean isPlayerOccupyingUse(Minecraft client, LocalPlayer player) {

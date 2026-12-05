@@ -12,10 +12,13 @@ public class KeyBindings {
     public static KeyMapping configBinding;
     public static KeyMapping landBinding;
     public static KeyMapping takeoffBinding;
+    public static KeyMapping cancelBinding;
 
     private static boolean configPressed;
     private static boolean landPressed;
     private static boolean takeoffPressed;
+    private static boolean cancelPressed;
+    private static boolean cancelWasDown;
 
     private static KeyMapping.Category CATEGORY;
 
@@ -32,6 +35,8 @@ public class KeyBindings {
             landPressed = true;
         if (takeoffBinding.matches(key))
             takeoffPressed = true;
+        if (cancelBinding != null && cancelBinding.matches(key))
+            cancelPressed = true;
     }
 
     public static boolean consumeConfigPress() {
@@ -52,6 +57,41 @@ public class KeyBindings {
         return pressed;
     }
 
+    public static boolean consumeCancelPress() {
+        boolean pressed = cancelPressed;
+        cancelPressed = false;
+        return pressed;
+    }
+
+    /**
+     * Screens swallow key presses before they reach game input, so with a
+     * movement-in-GUI mod (InvMove...) the cancel key would never fire. While a
+     * non-text screen is open, poll the physical key and raise a press on the
+     * rising edge.
+     */
+    public static void pollCancelInScreen(net.minecraft.client.Minecraft mc) {
+        if (cancelBinding == null)
+            return;
+        var screen = mc.gui.screen();
+        boolean down = false;
+        if (screen != null && !isTextScreen(screen)) {
+            InputConstants.Key bound = KeyMappingHelper.getBoundKeyOf(cancelBinding);
+            down = bound.getType() == InputConstants.Type.KEYBOARD && bound.getValue() > 0
+                    && InputConstants.isKeyDown(bound.getValue());
+        }
+        if (down && !cancelWasDown)
+            cancelPressed = true;
+        cancelWasDown = down;
+    }
+
+    private static boolean isTextScreen(net.minecraft.client.gui.screens.Screen screen) {
+        return screen instanceof net.minecraft.client.gui.screens.ChatScreen
+                || screen instanceof net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen
+                || screen instanceof net.minecraft.client.gui.screens.inventory.BookEditScreen
+                || screen instanceof net.minecraft.client.gui.screens.inventory.AnvilScreen
+                || screen.getFocused() instanceof net.minecraft.client.gui.components.EditBox;
+    }
+
     public static void init() {
         String modid = ElytraAutoPilot.getModId();
 
@@ -67,11 +107,15 @@ public class KeyBindings {
         takeoffBinding = new KeyMapping("key." + modid + ".takeoff", InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_RALT, CATEGORY);
 
-        configBinding = new KeyMapping(key, InputConstants.Type.KEYBOARD, InputConstants.KEY_R, CATEGORY);
+        cancelBinding = new KeyMapping("key." + modid + ".cancel", InputConstants.Type.KEYBOARD, InputConstants.KEY_R,
+                CATEGORY);
+
+        configBinding = new KeyMapping(key, InputConstants.Type.KEYBOARD, InputConstants.KEY_G, CATEGORY);
 
         KeyMappingHelper.registerKeyMapping(configBinding);
         KeyMappingHelper.registerKeyMapping(landBinding);
         KeyMappingHelper.registerKeyMapping(takeoffBinding);
+        KeyMappingHelper.registerKeyMapping(cancelBinding);
 
     }
 }
