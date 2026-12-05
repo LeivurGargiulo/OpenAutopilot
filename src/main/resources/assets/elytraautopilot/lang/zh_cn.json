@@ -137,5 +137,21 @@
   "text.elytraautopilot.hud.flightPhase": "飞行阶段: %s",
   "text.elytraautopilot.waypoint.notFound": "Waypoint \"%s\" does not exist in this dimension!",
   "text.elytraautopilot.waypoint.otherDimension": "\"%s\" is in %s, not in this dimension",
-  "text.elytraautopilot.waypoint.needsOpenWaypoints": "Install OpenWaypoints to use waypoint names (coordinates still work)"
+  "text.elytraautopilot.waypoint.needsOpenWaypoints": "Install OpenWaypoints to use waypoint names (coordinates still work)",
+  "config.elytraautopilot.mode": "Flight Mode",
+  "config.elytraautopilot.mode.flightMode": "Flight mode",
+  "config.elytraautopilot.mode.flightMode.desc": "Firework Saving climbs and dives to use few rockets. Fast Travel holds a set altitude and fires rockets on an interval to arrive as fast as possible.",
+  "config.elytraautopilot.mode.fastTravelAltitude": "Fast Travel altitude",
+  "config.elytraautopilot.mode.fastTravelAltitude.desc": "Altitude held while in Fast Travel.",
+  "config.elytraautopilot.mode.fastTravelRocketInterval": "Fast Travel rocket interval",
+  "config.elytraautopilot.mode.fastTravelRocketInterval.desc": "Ticks between rockets in Fast Travel (20 ticks = 1 second).",
+  "config.elytraautopilot.mode.fastTravelMaxPitch": "Fast Travel max pitch",
+  "config.elytraautopilot.mode.fastTravelMaxPitch.desc": "Maximum climb/dive angle in degrees while correcting altitude.",
+  "text.elytraautopilot.mode.saving": "Firework Saving",
+  "text.elytraautopilot.mode.fast": "Fast Travel",
+  "text.elytraautopilot.mode.set": "Flight mode: %s",
+  "text.elytraautopilot.hud.mode": "Mode: ",
+  "text.elytraautopilot.fastTravel.noFireworks": "Low on fireworks: continuing in Firework Saving",
+  "config.elytraautopilot.mode.fastTravelMinRockets": "Fast Travel minimum rockets",
+  "config.elytraautopilot.mode.fastTravelMinRockets.desc": "If fewer rockets than this are left in your inventory, the flight switches to Firework Saving."
 }

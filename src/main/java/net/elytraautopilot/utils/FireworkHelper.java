@@ -27,6 +27,20 @@ public final class FireworkHelper {
     private FireworkHelper() {
     }
 
+    /** Total rockets in hands and inventory. */
+    public static int countFireworks(Player player) {
+        int total = 0;
+        for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
+            if (isFirework(stack)) {
+                total += stack.getCount();
+            }
+        }
+        if (isFirework(player.getOffhandItem())) {
+            total += player.getOffhandItem().getCount();
+        }
+        return total;
+    }
+
     public static boolean isFirework(ItemStack stack) {
         return stack.is(Items.FIREWORK_ROCKET);
     }

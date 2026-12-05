@@ -249,6 +249,15 @@ public class Hud {
                                             ? ChatFormatting.GREEN
                                             : ChatFormatting.RED)));
                 }
+                if (net.elytraautopilot.ElytraAutoPilot.autoFlight) {
+                    boolean fast = ModConfig.INSTANCE.flightMode == net.elytraautopilot.strategy.FlightMode.FAST_TRAVEL
+                            && !net.elytraautopilot.ElytraAutoPilot.fastTravelFallback;
+                    lines.add(Component.translatable("text.elytraautopilot.hud.mode")
+                            .withStyle(ChatFormatting.LIGHT_PURPLE)
+                            .append(Component.translatable(
+                                    fast ? "text.elytraautopilot.mode.fast" : "text.elytraautopilot.mode.saving")
+                                    .withStyle(ChatFormatting.GOLD)));
+                }
                 if (isLanding && ModConfig.INSTANCE.showLandingStatus) {
                     lines.add(Component.translatable("text.elytraautopilot.hud.landing")
                             .withStyle(ChatFormatting.LIGHT_PURPLE));

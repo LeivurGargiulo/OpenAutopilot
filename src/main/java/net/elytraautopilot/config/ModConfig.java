@@ -17,6 +17,7 @@ import org.slf4j.LoggerFactory;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+import net.elytraautopilot.strategy.FlightMode;
 import net.elytraautopilot.utils.HudAnchor;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -84,6 +85,15 @@ public class ModConfig {
     public static final int maxCruiseAltitude = 10000;
     public static final int minCruiseAltitude = 0;
 
+    // Flight mode / Fast Travel defaults
+    public static final FlightMode flightModeDefault = FlightMode.FAST_TRAVEL;
+    public static final int fastTravelAltitudeDefault = 300;
+    public static final int fastTravelRocketIntervalDefault = 40;
+    public static final int minFastTravelRocketInterval = 5;
+    public static final int maxFastTravelRocketInterval = 400;
+    public static final int fastTravelMinRocketsDefault = 8;
+    public static final double fastTravelMaxPitchDefault = 30.0;
+
     // Advanced defaults
     public static final int groundCheckTicksDefault = 1;
     public static final double pullUpAngleDefault = -46.63;
@@ -137,6 +147,13 @@ public class ModConfig {
     public int cruiseAltitudeMin = cruiseAltitudeMinDefault;
     public int cruiseAltitudeMax = cruiseAltitudeMaxDefault;
 
+    // Flight mode / Fast Travel values
+    public FlightMode flightMode = flightModeDefault;
+    public int fastTravelAltitude = fastTravelAltitudeDefault;
+    public int fastTravelRocketInterval = fastTravelRocketIntervalDefault;
+    public int fastTravelMinRockets = fastTravelMinRocketsDefault;
+    public double fastTravelMaxPitch = fastTravelMaxPitchDefault;
+
     // Advanced values
     public int groundCheckTicks = groundCheckTicksDefault;
     public double pullUpAngle = pullUpAngleDefault;
@@ -180,6 +197,10 @@ public class ModConfig {
         }
         if (config.guiAnchorY == null) {
             config.guiAnchorY = HudAnchor.START;
+        }
+
+        if (config.flightMode == null) {
+            config.flightMode = ModConfig.flightModeDefault;
         }
 
         config.saveConfig(file);

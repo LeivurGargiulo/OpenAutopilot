@@ -9,6 +9,7 @@ import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
 
 import dev.leivur.ui.config.ConfigBuilder;
+import net.elytraautopilot.strategy.FlightMode;
 import net.elytraautopilot.utils.HudAnchor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -94,6 +95,22 @@ public final class OptionsScreen {
                 ModConfig.elytraAutoSwapDefault);
         toggle(b, "flightprofile.cameraDecoupled", () -> c.cameraDecoupled, v -> c.cameraDecoupled = v,
                 ModConfig.cameraDecoupledDefault);
+
+        b.section(text(K + "mode"));
+        b.choice(Component.translatable(K + "mode.flightMode"), List.of(FlightMode.values()), () -> c.flightMode,
+                v -> c.flightMode = v, ModConfig.flightModeDefault,
+                v -> Component
+                        .translatable("text.elytraautopilot.mode." + (v == FlightMode.FAST_TRAVEL ? "fast" : "saving")))
+                .tooltip(Component.translatable(K + "mode.flightMode.desc"));
+        integer(b, "mode.fastTravelAltitude", () -> c.fastTravelAltitude, v -> c.fastTravelAltitude = v,
+                ModConfig.fastTravelAltitudeDefault, ModConfig.minCruiseAltitude, ModConfig.maxCruiseAltitude);
+        integer(b, "mode.fastTravelRocketInterval", () -> c.fastTravelRocketInterval,
+                v -> c.fastTravelRocketInterval = v, ModConfig.fastTravelRocketIntervalDefault,
+                ModConfig.minFastTravelRocketInterval, ModConfig.maxFastTravelRocketInterval);
+        integer(b, "mode.fastTravelMinRockets", () -> c.fastTravelMinRockets, v -> c.fastTravelMinRockets = v,
+                ModConfig.fastTravelMinRocketsDefault, 0, 2304);
+        decimal(b, "mode.fastTravelMaxPitch", () -> c.fastTravelMaxPitch, v -> c.fastTravelMaxPitch = v,
+                ModConfig.fastTravelMaxPitchDefault);
 
         b.section(text(K + "strategy"));
         toggle(b, "strategy.strategyMode", () -> c.strategyMode, v -> c.strategyMode = v,

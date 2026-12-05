@@ -16,6 +16,11 @@ Press the assigned key (default "R") while flying at a sufficient altitude to en
 
 To open the config screen and enable Mod Menu, go into the mod menu and open the configuration screen there. 
 
+## Flight modes
+Pick the mode in the settings or with `/autopilot mode <saving|fast>`. It applies to the toggle key, `/autopilot flyto`/`takeoff` and "Fly to..." from OpenWaypoints.
+- **Firework Saving**: climbs and dives to gain net altitude with very few rockets.
+- **Fast Travel** (default): holds a configurable altitude and fires a rocket every configurable number of ticks to arrive as fast as possible. Settings: *Fast Travel altitude*, *rocket interval* (ticks), *max pitch* and *minimum rockets*. Rockets stop near the destination so it can land. If fewer rockets than the minimum are left in your inventory, the flight continues in Firework Saving.
+
 ## Camera Decoupling
 Enable **Camera Decoupled** in the config to look around freely while Auto Flight is flying for you.
 - During `/autopilot flyto` the autopilot owns the heading, so both yaw and pitch are free.

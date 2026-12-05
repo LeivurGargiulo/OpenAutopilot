@@ -5,9 +5,12 @@ import net.elytraautopilot.utils.LandingPolicy;
 import net.elytraautopilot.config.ModConfig;
 import net.elytraautopilot.config.OptionsScreen;
 import net.elytraautopilot.input.FlightInputController;
+import net.elytraautopilot.strategy.FastTravelController;
+import net.elytraautopilot.strategy.FlightMode;
 import net.elytraautopilot.strategy.FlightPhase;
 import net.elytraautopilot.strategy.FlightStrategy;
 import net.elytraautopilot.utils.ElytraManager;
+import net.elytraautopilot.utils.FireworkHelper;
 import net.elytraautopilot.utils.FreeCameraState;
 import net.elytraautopilot.utils.Hud;
 import net.elytraautopilot.utils.HudRenderer;
@@ -80,6 +83,15 @@ public class ElytraAutoPilot implements ClientModInitializer {
     public static int climbTick = 0;
     public static int cruiseTick = 0;
     public static boolean strategyActive = false;
+
+    // Fast Travel mode
+    private static final FastTravelController fastTravel = new FastTravelController();
+    /**
+     * Set when Fast Travel ran out of rockets: the flight continues in Firework
+     * Saving.
+     */
+    public static boolean fastTravelFallback = false;
+    private static final double FAST_TRAVEL_NO_ROCKET_DISTANCE = 150;
 
     @Override
     public void onInitializeClient() {
@@ -206,6 +218,7 @@ public class ElytraAutoPilot implements ClientModInitializer {
         isChained = false;
         isflytoActive = false;
         landAtDestination = false;
+        fastTravelFallback = false;
         FlightInputController.reset();
         doGlide = true;
     }
@@ -214,6 +227,8 @@ public class ElytraAutoPilot implements ClientModInitializer {
         onTakeoff = false;
         FlightInputController.reset();
         autoFlight = true;
+        fastTravel.reset();
+        fastTravelFallback = false;
         pitchMod = 3f;
         if (ModConfig.INSTANCE.strategyMode && climbStrategy != null && cruiseStrategy != null) {
             strategyPhase = player.position().y >= ModConfig.INSTANCE.cruiseAltitudeMax
@@ -357,6 +372,7 @@ public class ElytraAutoPilot implements ClientModInitializer {
             pitchMod = 1f;
             pullDown = false;
             strategyActive = false;
+            fastTravelFallback = false;
             FreeCameraState.reset();
         }
     }
@@ -416,7 +432,28 @@ public class ElytraAutoPilot implements ClientModInitializer {
                 return;
             }
 
-            if (ModConfig.INSTANCE.strategyMode && climbStrategy != null && cruiseStrategy != null && !onTakeoff
+            if (ModConfig.INSTANCE.flightMode == FlightMode.FAST_TRAVEL && !fastTravelFallback && !onTakeoff
+                    && !isLanding && !forceLand) {
+                if (FireworkHelper.countFireworks(player) < ModConfig.INSTANCE.fastTravelMinRockets) {
+                    fastTravelFallback = true;
+                    strategyActive = false;
+                    isDescending = true;
+                    player.sendOverlayMessage(Component.translatable("text.elytraautopilot.fastTravel.noFireworks")
+                            .withStyle(ChatFormatting.RED));
+                }
+            }
+            if (ModConfig.INSTANCE.flightMode == FlightMode.FAST_TRAVEL && !fastTravelFallback && !onTakeoff
+                    && !isLanding && !forceLand) {
+                // Fast Travel: hold the set altitude and fire rockets on an interval
+                strategyActive = true;
+                double pitch = FastTravelController.pitchFor(altitude, ModConfig.INSTANCE.fastTravelAltitude,
+                        ModConfig.INSTANCE.fastTravelMaxPitch);
+                player.setXRot((float) pitch);
+                boolean nearDestination = isflytoActive && distance < FAST_TRAVEL_NO_ROCKET_DISTANCE;
+                if (!nearDestination && fastTravel.tickRocket(ModConfig.INSTANCE.fastTravelRocketInterval)) {
+                    FlightInputController.requestRocket();
+                }
+            } else if (ModConfig.INSTANCE.strategyMode && climbStrategy != null && cruiseStrategy != null && !onTakeoff
                     && !isLanding && !forceLand) {
                 // Strategy mode: altitude-based phase switching + precomputed pitch waveform
                 strategyActive = true;
@@ -513,6 +550,8 @@ public class ElytraAutoPilot implements ClientModInitializer {
                     autoFlight = !autoFlight;
                     FlightInputController.reset();
                     if (autoFlight) {
+                        fastTravel.reset();
+                        fastTravelFallback = false;
                         isDescending = true;
                         pitchMod = 3f;
                         FreeCameraState.init();
@@ -562,6 +601,14 @@ public class ElytraAutoPilot implements ClientModInitializer {
             FlightInputController.requestPoweredFlight();
         }
         FlightInputController.tick(minecraftClient);
+        if (autoFlight && strategyActive && ModConfig.INSTANCE.flightMode == FlightMode.FAST_TRAVEL
+                && FlightInputController.consumeRocketFailure()) {
+            fastTravelFallback = true;
+            strategyActive = false;
+            isDescending = true;
+            player.sendOverlayMessage(Component.translatable("text.elytraautopilot.fastTravel.noFireworks")
+                    .withStyle(ChatFormatting.RED));
+        }
         if (onTakeoff && FlightInputController.consumeTakeoffFireworkFailure()) {
             abortTakeoff(player);
         }

@@ -6,6 +6,7 @@ import com.mojang.brigadier.context.CommandContext;
 import net.elytraautopilot.ElytraAutoPilot;
 import net.elytraautopilot.config.ModConfig;
 import net.elytraautopilot.input.FlightInputController;
+import net.elytraautopilot.strategy.FlightMode;
 import net.elytraautopilot.utils.FreeCameraState;
 import net.elytraautopilot.waypoints.WaypointResolver;
 import net.elytraautopilot.waypoints.WaypointSources;
@@ -28,6 +29,7 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
  * <li>{@code /autopilot flyto <waypoint | X Z>}</li>
  * <li>{@code /autopilot takeoff [waypoint | X Z]}</li>
  * <li>{@code /autopilot land}</li>
+ * <li>{@code /autopilot mode <saving|fast>}</li>
  * </ul>
  * Waypoint names come from OpenWaypoints (optional); coordinates always work.
  */
@@ -66,6 +68,11 @@ public class ClientCommands {
                                             ElytraAutoPilot.takeoff();
                                             return 1;
                                         }))
+                                .then(literal("mode")
+                                        .then(literal("saving").executes(
+                                                context -> setMode(minecraftClient, FlightMode.FIREWORK_SAVING)))
+                                        .then(literal("fast")
+                                                .executes(context -> setMode(minecraftClient, FlightMode.FAST_TRAVEL))))
                                 .then(literal("stop").executes(context -> {
                                     ElytraAutoPilot.stop();
                                     return 1;
@@ -171,6 +178,23 @@ public class ClientCommands {
             ElytraAutoPilot.isChained = false;
             ElytraAutoPilot.landAtDestination = false;
         }
+    }
+
+    private static int setMode(Minecraft minecraftClient, FlightMode mode) {
+        ModConfig.INSTANCE.flightMode = mode;
+        ElytraAutoPilot.fastTravelFallback = false;
+        ModConfig.INSTANCE.saveConfig(ModConfig.CONFIG_FILE.toFile());
+        if (minecraftClient.player != null) {
+            minecraftClient.player
+                    .sendOverlayMessage(
+                            Component
+                                    .translatable("text.elytraautopilot.mode.set",
+                                            Component.translatable(mode == FlightMode.FAST_TRAVEL
+                                                    ? "text.elytraautopilot.mode.fast"
+                                                    : "text.elytraautopilot.mode.saving"))
+                                    .withStyle(ChatFormatting.GREEN));
+        }
+        return 1;
     }
 
     private static int land(Minecraft minecraftClient) {

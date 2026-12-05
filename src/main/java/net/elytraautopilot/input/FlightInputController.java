@@ -36,6 +36,7 @@ public final class FlightInputController {
     private static boolean takeoffRestockRequested;
     private static boolean takeoffBoostRequested;
     private static boolean poweredFlightRequested;
+    private static boolean rocketFailed;
     private static boolean takeoffFireworkFailed;
 
     private FlightInputController() {
@@ -56,6 +57,7 @@ public final class FlightInputController {
         takeoffBoostRequested = false;
         poweredFlightRequested = false;
         takeoffFireworkFailed = false;
+        rocketFailed = false;
     }
 
     public static void requestTakeoffJump() {
@@ -75,6 +77,21 @@ public final class FlightInputController {
 
     public static void requestPoweredFlight() {
         poweredFlightRequested = true;
+    }
+
+    /**
+     * Fire one rocket this tick (Fast Travel). Same restock rules as powered
+     * flight.
+     */
+    public static void requestRocket() {
+        poweredFlightRequested = true;
+    }
+
+    /** True once if the last rocket request found no fireworks to restock. */
+    public static boolean consumeRocketFailure() {
+        boolean failed = rocketFailed;
+        rocketFailed = false;
+        return failed;
     }
 
     public static boolean shouldJumpThisTick() {
@@ -156,6 +173,9 @@ public final class FlightInputController {
             if (!FireworkHelper.tryRestockFirework(player)) {
                 if (takeoffRestockRequested || takeoffBoostRequested) {
                     takeoffFireworkFailed = true;
+                }
+                if (poweredFlightRequested) {
+                    rocketFailed = true;
                 }
                 return;
             }
